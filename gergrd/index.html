@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Znajdź uśmiech 🙂</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6f9;
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        #info {
+            margin: 15px;
+            font-size: 18px;
+        }
+
+        #board {
+            display: grid;
+            grid-template-columns: repeat(5, 90px);
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .face {
+            width: 90px;
+            height: 90px;
+            font-size: 48px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.1s;
+            user-select: none;
+        }
+
+        .face:hover {
+            transform: scale(1.05);
+        }
+
+        #end {
+            margin-top: 30px;
+            font-size: 22px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Znajdź uśmieszek </h1>
+
+<div id="info">
+    Czas: <span id="time">180</span>s |
+    Punkty: <span id="score">0</span>
+</div>
+
+<div id="board"></div>
+
+<div id="end">
+     Koniec gry! <br>
+    Twój wynik: <strong><span id="finalScore"></span></strong>
+</div>
+
+<script>
+    const board = document.getElementById("board");
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("time");
+    const endEl = document.getElementById("end");
+    const finalScoreEl = document.getElementById("finalScore");
+
+    let score = 0;
+    let time = 180;
+    let gameActive = true;
+
+    const sadFaces = ["CRW_1198.png", "CRW_1558.png", "CRW_3438.png", "CRW_4601.png", "CRW_8568.png" ];
+    const happyFace = ["happily-surprised.png","smiling-face-mark-thomasscience-photo-library.png"];
+
+    function generateBoard() {
+        board.innerHTML = "";
+
+        const happyIndex = Math.floor(Math.random() * 25);
+
+        for (let i = 0; i < 25; i++) {
+            const face = document.createElement("img");
+            face.classList.add("face");
+
+            if (i === happyIndex) {
+                face.src = happyFace[Math.floor(Math.random() * happyFace.length)];
+                face.onclick = () => {
+                    if (!gameActive) return;
+                    score++;
+                    scoreEl.textContent = score;
+                    generateBoard();
+                };
+            } else {
+                face.src = sadFaces[Math.floor(Math.random() * sadFaces.length)];
+            }
+
+            board.appendChild(face);
+        }
+    }
+
+    function startTimer() {
+        const interval = setInterval(() => {
+            time--;
+            timeEl.textContent = time;
+
+            if (time <= 0) {
+                clearInterval(interval);
+                gameActive = false;
+                board.innerHTML = "";
+                endEl.style.display = "block";
+                finalScoreEl.textContent = score;
+            }
+        }, 1000);
+    }
+
+    generateBoard();
+    startTimer();
+    face.style.backgroundImage = "url('sad3.png')";
+    face.style.backgroundSize = "cover";
+
+</script>
+
+</body>
+</html>
